@@ -46,7 +46,7 @@ git commit -m "Point de départ de la séance 2"
 - **DVC** versionne les données et le modèle à côté de Git : Git garde de petits pointeurs, DVC garde les fichiers. `dvc repro` ne relance que les étapes dont une entrée a changé.
 - **MLflow** trace chaque entraînement (paramètres, métriques, modèle) ; `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db` les compare.
 
-Pour rattraper : le [cours de la séance 1](../../seance-1-fondations/README.md), son [mémo des commandes](../../seance-1-fondations/memo.md) et les [solutions des labs 1 à 3](../../seance-1-fondations/labs/solutions/lab-01.md).
+Pour rattraper : la [vidéo résumé de la séance 1](https://notebooklm.link.google/o24sCoFtNgrw), le [cours de la séance 1](../../seance-1-fondations/README.md), son [mémo des commandes](../../seance-1-fondations/memo.md) et les [solutions des labs 1 à 3](../../seance-1-fondations/labs/solutions/lab-01.md).
 
 ## Dépannage
 

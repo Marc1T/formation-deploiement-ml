@@ -1,6 +1,6 @@
 # Séance 1 · Du notebook au projet reproductible
 
-**Durée** : 3 h · **Slides** : [slides.html](slides.html) · **Labs** : [1 uv](labs/lab-01-uv.md) · [2 DVC](labs/lab-02-dvc.md) · [3 MLflow](labs/lab-03-mlflow.md) · **Mémo** : [toutes les commandes de la séance](memo.md)
+**Durée** : 3 h · **Slides** : [slides.html](slides.html) · **Labs** : [1 uv](labs/lab-01-uv.md) · [2 DVC](labs/lab-02-dvc.md) · [3 MLflow](labs/lab-03-mlflow.md) · **Mémo** : [toutes les commandes de la séance](memo.md) · **Vidéo** : [résumé de la séance](https://notebooklm.link.google/o24sCoFtNgrw)
 
 **Terminal** : les commandes sont écrites pour Git Bash sous Windows (installé avec Git) et pour le terminal de macOS ou Linux.
 

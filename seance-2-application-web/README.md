@@ -1,6 +1,6 @@
 # Séance 2 · Du modèle à une application web
 
-**Durée** : 3 h · **Slides** : [slides.html](slides.html) · **Labs** : [4 FastAPI](labs/lab-04-fastapi.md) · [5 Streamlit](labs/lab-05-streamlit.md) · [6 Docker](labs/lab-06-docker.md) · [7 CI](labs/lab-07-ci.md) · **Mémo** : [toutes les commandes de la séance](memo.md)
+**Durée** : 3 h · **Slides** : [slides.html](slides.html) · **Labs** : [4 FastAPI](labs/lab-04-fastapi.md) · [5 Streamlit](labs/lab-05-streamlit.md) · [6 Docker](labs/lab-06-docker.md) · [7 CI](labs/lab-07-ci.md) · **Mémo** : [toutes les commandes de la séance](memo.md) · **Vidéo** : [résumé de la séance](https://notebooklm.link.google/QFThDmqNK2lS)
 
 **Terminal** : Git Bash sous Windows, Terminal sous macOS et Linux. **Point de départ** : le projet `diabete-lab` construit pendant la séance 1. Absent à la séance 1, ou projet cassé : le [dossier de départ](depart/README.md) fournit ce projet prêt à l'emploi.
 

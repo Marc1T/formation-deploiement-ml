@@ -53,7 +53,7 @@ deployment/
 ├── index.html                   Page d'accueil : accès aux decks, cours et fil rouge
 ├── 00-prerequis/                Installations et comptes à créer avant la séance 1
 ├── seance-1-fondations/         Cours, slides.html, mémo des commandes, labs 1 à 3
-├── seance-2-application-web/    Cours, slides.html, mémo des commandes, labs 4 à 7
+├── seance-2-application-web/    Cours, slides.html, mémo des commandes, labs 4 à 7, projet de départ (depart/)
 ├── seance-3-cloud/              Cours, slides.html, mémo des commandes, labs 8 à 11
 ├── projet-fil-rouge/            Dépôt de démonstration complet
 ├── ressources/                  Comparatif cloud, checklist de mise en production, glossaire, liens

@@ -1,0 +1,56 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m diabete_lab.prepare
+    deps:
+    - path: data/raw/diabetes.csv
+      hash: md5
+      md5: 521ac9eeeafc8acc452b05815e287e2c
+      size: 23371
+    - path: src/diabete_lab/prepare.py
+      hash: md5
+      md5: b35f768ef8a717ceb204270ff1969793
+      size: 912
+    params:
+      params.yaml:
+        data:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ced34681d5d37448708100a099189244
+      size: 5664
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c4649437b7f3436c9e4587ae72a5e835
+      size: 22671
+  train:
+    cmd: python -m diabete_lab.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ced34681d5d37448708100a099189244
+      size: 5664
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c4649437b7f3436c9e4587ae72a5e835
+      size: 22671
+    - path: src/diabete_lab/train.py
+      hash: md5
+      md5: 02d34ed8205f0796c3a775d4552de017
+      size: 1985
+    params:
+      params.yaml:
+        train:
+          n_estimators: 200
+          max_depth: 6
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 4f5d203fc1f739d51216932298165434
+      size: 1176498
+    - path: reports/metrics.json
+      hash: md5
+      md5: c923f65d127470a9fb8794c4c100e4fc
+      size: 20

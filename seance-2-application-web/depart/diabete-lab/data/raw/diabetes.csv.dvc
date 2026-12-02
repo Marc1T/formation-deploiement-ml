@@ -1,0 +1,5 @@
+outs:
+- md5: 521ac9eeeafc8acc452b05815e287e2c
+  size: 23371
+  hash: md5
+  path: diabetes.csv

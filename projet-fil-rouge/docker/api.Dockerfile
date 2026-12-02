@@ -6,7 +6,7 @@
 # Lancer :      docker run --rm -p 8000:8000 diabetes-api
 # Prérequis :   le modèle doit exister (uv run dvc repro) : il est copié dans l'image.
 
-FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-bookworm-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-trixie-slim AS builder
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON_DOWNLOADS=0
@@ -25,7 +25,7 @@ RUN uv sync --frozen --no-editable --no-default-groups --group api
 COPY models ./models
 
 
-FROM python:3.11-slim-bookworm AS runtime
+FROM python:3.11-slim-trixie AS runtime
 WORKDIR /app
 RUN useradd --create-home --uid 1000 appuser
 COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv

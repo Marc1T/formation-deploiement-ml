@@ -40,7 +40,7 @@ uv python install 3.11
 
 ### Git
 
-- Windows : [git-scm.com/download/win](https://git-scm.com/download/win) (gardez les options par défaut, Git Bash inclus).
+- Windows : [git-scm.com/download/win](https://git-scm.com/download/win) (gardez les options par défaut, Git Bash inclus). Ouvrez ensuite Git Bash et lancez une fois `echo 'export PYTHONUTF8=1' >> ~/.bashrc`, puis rouvrez-le : Python écrira en UTF-8. Sans ce réglage, quelques commandes de la formation (`dvc exp show`, un entraînement suivi par un serveur MLflow) s'arrêtent sur une erreur `'charmap' codec can't encode`.
 - macOS : `xcode-select --install` ou `brew install git`.
 - Linux : `sudo apt install git` (Debian/Ubuntu).
 
@@ -51,6 +51,8 @@ git config --global user.name "Prénom Nom"
 git config --global user.email "votre.email@universite.mg"
 git config --global init.defaultBranch main
 ```
+
+Cette adresse sera publique : elle figure dans chaque commit poussé sur un dépôt public, et `uv init` la recopie dans le `pyproject.toml` de vos projets (champ `authors`). Pour garder la vôtre privée, utilisez l'adresse que GitHub vous attribue : *Settings → Emails*, cochez *Keep my email addresses private*, puis mettez dans `user.email` l'adresse `…@users.noreply.github.com` affichée sur cette page.
 
 ### Docker Desktop
 

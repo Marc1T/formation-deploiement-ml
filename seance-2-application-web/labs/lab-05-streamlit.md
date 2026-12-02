@@ -127,7 +127,7 @@ git commit -m "Interface Streamlit (modes local et API)"
 
   def test_estimation_locale():
       # le chemin est relatif au fichier de test (tests/), pas au dossier courant
-      at = AppTest.from_file("../app/streamlit_app.py").run()
+      at = AppTest.from_file("../app/streamlit_app.py", default_timeout=30).run()
       at.button[0].click().run()
       assert at.metric[0].value == "58%"
   ```
@@ -148,6 +148,7 @@ git commit -m "Interface Streamlit (modes local et API)"
 | `ModuleNotFoundError: diabete_lab` | `src/` absent du chemin | garder le `sys.path.insert` en tête du script |
 | `FileNotFoundError: models/model.joblib` en mode local | modèle pas encore entraîné | `uv run dvc repro` |
 | Le résultat disparaît après un clic | résultat gardé dans une variable locale | le ranger dans `st.session_state` |
+| `AppTest script run timed out after 3(s)` (★★) | délai par défaut de 3 s, dépassé au premier lancement (chargement de scikit-learn) | `AppTest.from_file(…, default_timeout=30)` |
 
 ## À retenir
 

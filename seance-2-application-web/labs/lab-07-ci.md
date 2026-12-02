@@ -43,6 +43,8 @@ git push -u origin main
 
 (Avec le GitHub CLI, une seule commande fait les deux : `gh repo create diabete-lab --public --source . --push`.)
 
+Avant de pousser, regardez `authors` dans `pyproject.toml` : `uv init` y a recopié votre nom et votre adresse Git, qui seront publics. Remplacez l'adresse par votre adresse `…@users.noreply.github.com` si vous ne voulez pas l'exposer (voir les [prérequis](../../00-prerequis/README.md)).
+
 ### 3. Le problème des données
 
 Sur la machine de GitHub, le dépôt ne contient que le pointeur `data/raw/diabetes.csv.dvc` : le CSV est dans votre remote DVC, un dossier de **votre** disque. La CI ne peut pas le lire. Pour ce lab, elle téléchargera les données publiques du jeu Pima, identiques octet pour octet (DVC vérifie l'empreinte). En séance 3 (★★), un remote sur Azure Blob et un `dvc pull` remplaceront ce téléchargement.
@@ -71,8 +73,8 @@ jobs:
     name: Lint et tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - name: Installer Python et les dépendances
@@ -94,8 +96,8 @@ jobs:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - name: Régénérer le modèle
@@ -103,20 +105,20 @@ jobs:
           uv sync --frozen
           curl -sSL -o data/raw/diabetes.csv "$DATA_URL"
           uv run dvc repro
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Nom et tags de l'image (en minuscules)
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}/api
           tags: |
             type=raw,value=latest
             type=sha,prefix=
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/api.Dockerfile
@@ -129,6 +131,7 @@ Points à remarquer :
 
 - `uv sync --frozen` : la CI installe exactement `uv.lock` ; si le lock n'est pas à jour, elle échoue au lieu de résoudre autre chose en silence.
 - `needs: qualite` : pas d'image si les tests échouent.
+- `astral-sh/setup-uv@v10.4.1` : version exacte, car cette action ne publie plus de tag `@v10` (sécurité de la chaîne d'approvisionnement : un tag déplacé pourrait pointer vers du code malveillant). Les autres actions gardent un tag majeur (`@v7`, `@v4`…). Toutes tournent sous Node 24 ; avec des versions plus anciennes, GitHub affiche l'avertissement *Node.js 20 is deprecated*.
 - `docker/metadata-action` : un nom d'image Docker doit être en minuscules. Si votre identifiant GitHub contient une majuscule, `ghcr.io/${{ github.repository }}` brut ferait échouer la construction ; l'action le convertit.
 
 ```bash
@@ -177,6 +180,7 @@ docker stop api-ci
 | Les tests renvoient 503 en CI | `dvc repro` n'a pas tourné avant `pytest` | garder l'étape « Régénérer le modèle » avant les tests |
 | `repository name must be lowercase` | nom d'image construit sans `metadata-action` | utiliser `docker/metadata-action`, ou un nom en minuscules |
 | `denied: permission_denied` au push de l'image | `packages: write` manquant | l'ajouter dans `permissions` |
+| `Unable to resolve action astral-sh/setup-uv@v10` | pas de tag majeur pour cette action | version exacte : `astral-sh/setup-uv@v10.4.1` |
 | `docker pull` : `unauthorized` | package encore privé | le rendre public, ou `docker login ghcr.io` avec un jeton `read:packages` |
 
 ## À retenir

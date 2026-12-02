@@ -18,11 +18,11 @@ Ouvrez http://localhost:8080 : un serveur web tourne dans un conteneur. `Ctrl+C`
 
 ### 2. Le Dockerfile de l'API
 
-Vérifiez votre version de uv avec `uv --version`, puis créez `docker/api.Dockerfile` en mettant cette version dans la première ligne (ici 0.9.17) :
+Vérifiez votre version de uv avec `uv --version`, puis créez `docker/api.Dockerfile` en mettant cette version dans la première ligne (ici 0.9.17). Les deux étapes partent de la même distribution, Debian 13 « trixie » : les images uv récentes ne sont plus publiées pour Debian 12 « bookworm ».
 
 ```dockerfile
 # Étape 1 : construire l'environnement avec uv
-FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-bookworm-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-trixie-slim AS builder
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=0
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
@@ -32,7 +32,7 @@ COPY src ./src
 RUN uv sync --frozen --no-editable --no-default-groups --group api
 
 # Étape 2 : l'image finale, sans uv ni sources
-FROM python:3.11-slim-bookworm
+FROM python:3.11-slim-trixie
 WORKDIR /app
 RUN useradd --create-home --uid 1000 appuser
 COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
@@ -87,7 +87,7 @@ Modifiez un commentaire dans `api/main.py`, puis reconstruisez : les étapes `uv
 Créez `docker/app.Dockerfile` (mêmes principes, groupe `app`, port 8501) :
 
 ```dockerfile
-FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-bookworm-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-trixie-slim AS builder
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=0
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
@@ -96,7 +96,7 @@ COPY README.md ./
 COPY src ./src
 RUN uv sync --frozen --no-editable --no-default-groups --group app
 
-FROM python:3.11-slim-bookworm
+FROM python:3.11-slim-trixie
 WORKDIR /app
 RUN useradd --create-home --uid 1000 appuser
 COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
@@ -149,7 +149,7 @@ git commit -m "Images Docker et Compose"
 ## ★★ Aller plus loin
 
 - **Sonde de santé** : `HEALTHCHECK` dans `api.Dockerfile` (voir le fil rouge), puis `depends_on: { api: { condition: service_healthy } }` : Compose attend que l'API réponde avant de lancer l'interface.
-- **Un troisième service** : le serveur MLflow (`ghcr.io/mlflow/mlflow:v3.1.0`) avec un volume, comme dans le fil rouge.
+- **Un troisième service** : le serveur MLflow (`ghcr.io/mlflow/mlflow:v3.18.0`, la même version que votre client) avec un volume, comme dans le fil rouge. Le serveur n'accepte par défaut que `localhost` et les adresses IP privées comme nom d'hôte : ajoutez `--allowed-hosts "localhost:*,127.0.0.1:*,mlflow:*"` pour que les autres conteneurs puissent le joindre à l'adresse `http://mlflow:5000`.
 - **Taille** : `docker history diabete-api` montre le poids de chaque couche. Quelle couche domine, et pourquoi ?
 - **Configuration sans reconstruire** : ajoutez la lecture de `THRESHOLD` (★★ du lab 4), puis `docker run -e THRESHOLD=0.6 …` : même image, autre comportement.
 
@@ -161,9 +161,12 @@ git commit -m "Images Docker et Compose"
 | `COPY models: not found` | pas de modèle entraîné | `uv run dvc repro` avant `docker build` |
 | `uv sync --frozen` : lock file out of date | `uv.lock` pas à jour | `uv lock` en local, commit, reconstruire |
 | `unsupported lock file version` | uv de l'image plus ancien que le vôtre | mettre votre version (`uv --version`) dans le `FROM` |
+| `manifest unknown` sur l'image `ghcr.io/astral-sh/uv:…` | variante inexistante pour cette version (par exemple `-bookworm-slim` avec uv 0.13) | garder `-python3.11-trixie-slim` ; la liste des tags est sur la page du paquet `astral-sh/uv` de GitHub |
 | `ModuleNotFoundError: mlflow` au démarrage de l'API | `predict.py` importe `train.py` | `predict.py` ne doit importer que `prepare.py` |
 | L'interface ne joint pas l'API | `API_URL=http://localhost:8000` dans Compose | dans Compose, utiliser le nom du service : `http://api:8000` |
 | `port is already allocated` | un conteneur ou un uvicorn local occupe le port | `docker ps`, `docker stop <nom>`, ou arrêter l'uvicorn du lab 4 |
+| `UnicodeEncodeError: 'charmap'` à la fin d'un entraînement suivi par le serveur MLflow (★★, Windows) | MLflow affiche des emojis que la console Windows ne sait pas encoder | `export PYTHONUTF8=1` (voir les prérequis), puis relancer |
+| `403 Invalid Host header` depuis un conteneur vers `http://mlflow:5000` (★★) | protection du serveur MLflow contre le *DNS rebinding* | `--allowed-hosts "localhost:*,127.0.0.1:*,mlflow:*"` dans la commande du service |
 
 ## À retenir
 

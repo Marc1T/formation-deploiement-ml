@@ -13,6 +13,8 @@ uv run dvc checkout      # remet le modèle et les données préparées qui corr
 git status               # doit être vide
 ```
 
+Vous n'avez pas le projet de la séance 1, ou il ne fonctionne plus ? Partez du [dossier de départ](../depart/README.md) : cinq minutes de mise en route, et vous êtes au même point que tout le monde.
+
 Référence complète : [projet-fil-rouge/api](../../projet-fil-rouge/api).
 
 ## ★ Parcours de base

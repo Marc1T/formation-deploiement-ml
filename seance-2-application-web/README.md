@@ -2,7 +2,7 @@
 
 **Durée** : 3 h · **Slides** : [slides.html](slides.html) · **Labs** : [4 FastAPI](labs/lab-04-fastapi.md) · [5 Streamlit](labs/lab-05-streamlit.md) · [6 Docker](labs/lab-06-docker.md) · [7 CI](labs/lab-07-ci.md) · **Mémo** : [toutes les commandes de la séance](memo.md)
 
-**Terminal** : Git Bash sous Windows, Terminal sous macOS et Linux. **Point de départ** : le projet `diabete-lab` construit pendant la séance 1.
+**Terminal** : Git Bash sous Windows, Terminal sous macOS et Linux. **Point de départ** : le projet `diabete-lab` construit pendant la séance 1. Absent à la séance 1, ou projet cassé : le [dossier de départ](depart/README.md) fournit ce projet prêt à l'emploi.
 
 À la fin de la séance, votre modèle répond à des requêtes HTTP, une interface web l'interroge, le tout tourne dans des conteneurs, et chaque `git push` lance automatiquement les tests et construit l'image.
 
@@ -184,7 +184,7 @@ Une interface Streamlit se teste sans navigateur, avec `streamlit.testing.v1.App
 from streamlit.testing.v1 import AppTest
 
 def test_estimation_locale():                          # dans tests/test_app.py
-    at = AppTest.from_file("../app/streamlit_app.py").run()   # chemin relatif au fichier de test
+    at = AppTest.from_file("../app/streamlit_app.py", default_timeout=30).run()   # chemin relatif au fichier de test
     at.button[0].click().run()
     assert at.metric[0].value == "58%"
 ```
@@ -202,7 +202,7 @@ def test_estimation_locale():                          # dans tests/test_app.py
 Extrait de [docker/api.Dockerfile](../projet-fil-rouge/docker/api.Dockerfile) :
 
 ```dockerfile
-FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-bookworm-slim AS builder
+FROM ghcr.io/astral-sh/uv:0.9.17-python3.11-trixie-slim AS builder
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-install-project --no-default-groups --group api   # couche mise en cache
@@ -211,7 +211,7 @@ COPY src ./src
 RUN uv sync --frozen --no-editable --no-default-groups --group api
 COPY models ./models
 
-FROM python:3.11-slim-bookworm AS runtime
+FROM python:3.11-slim-trixie AS runtime
 WORKDIR /app
 RUN useradd --create-home --uid 1000 appuser
 COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
@@ -285,8 +285,8 @@ jobs:
   qualite:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
         with: { enable-cache: true }
       - run: uv sync --frozen
       - run: uv run ruff check . && uv run ruff format --check .
@@ -298,15 +298,15 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { packages: write }
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
       - run: uv sync --frozen && uv run dvc repro
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with: { registry: ghcr.io, username: ${{ github.actor }}, password: ${{ secrets.GITHUB_TOKEN }} }
       - id: meta
-        uses: docker/metadata-action@v5          # nom en minuscules, tags latest et SHA
+        uses: docker/metadata-action@v6          # nom en minuscules, tags latest et SHA
         with: { images: "ghcr.io/${{ github.repository }}/api", tags: "type=raw,value=latest\ntype=sha,prefix=" }
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with: { context: ., file: docker/api.Dockerfile, push: true, tags: "${{ steps.meta.outputs.tags }}" }
 ```
 

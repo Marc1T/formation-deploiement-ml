@@ -43,7 +43,7 @@ Tests : `with TestClient(app) as client:` (le `with` déclenche le `lifespan`), 
 | `@st.cache_resource` | Garde un objet coûteux (le modèle) entre deux exécutions du script |
 | `st.session_state["result"] = …` | Garde une valeur (le résultat) entre deux interactions |
 | `.env` + `load_dotenv()` | Configuration locale, jamais commitée |
-| `AppTest.from_file("app/streamlit_app.py").run()` | Test de l'interface sans navigateur |
+| `AppTest.from_file("../app/streamlit_app.py", default_timeout=30).run()` | Test de l'interface sans navigateur (chemin relatif au fichier de test, délai de 30 s) |
 
 ## Docker
 
@@ -79,7 +79,7 @@ Dans le réseau de Compose, un service se joint par son nom : `http://api:8000`.
 | `uv sync --frozen` | Installe exactement `uv.lock`, échoue s'il n'est pas à jour |
 | `needs: qualite` | Un job attend le succès d'un autre |
 | `permissions: packages: write` | Droit de publier une image sur ghcr.io |
-| `docker/metadata-action@v5` | Nom d'image en minuscules, tags `latest` et SHA |
+| `docker/metadata-action@v6` | Nom d'image en minuscules, tags `latest` et SHA |
 | `uv run ruff format . && uv run ruff check --fix .` | À lancer avant de pousser |
 | `[tool.ruff.lint] select = ["E4", "E7", "E9", "F", "I"]` | Règles explicites : la CI ne dépend pas de la version de ruff |
 

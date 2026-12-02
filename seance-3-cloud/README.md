@@ -209,7 +209,7 @@ La [checklist de mise en production](../ressources/checklist-mise-en-production.
 
 ## Auto-évaluation
 
-Répondez sans regarder le cours ; les réponses sont publiées avec les solutions des labs.
+Répondez sans regarder le cours. Réponses : publiées après la séance.
 
 1. Quelle différence entre IaaS, PaaS et serverless, et dans quelle catégorie tombent Azure Container Apps et Cloud Run ?
 2. Pourquoi Streamlit Cloud installerait-il MLflow et DVC si l'on ne crée pas `app/requirements.txt` ?

@@ -257,7 +257,7 @@ Les deux se complètent : DVC rend l'exécution reproductible, MLflow la rend co
 
 ## 7. Auto-évaluation
 
-Répondez sans regarder le cours ; les réponses sont publiées avec les solutions des labs.
+Répondez sans regarder le cours. Réponses : [labs/solutions/quiz.md](labs/solutions/quiz.md).
 
 1. Quelle est la différence entre `pyproject.toml` et `uv.lock` ? Lequel des deux garantit qu'un collègue obtient exactement les mêmes versions ?
 2. Pourquoi ne commite-t-on jamais le dossier `.venv` ?

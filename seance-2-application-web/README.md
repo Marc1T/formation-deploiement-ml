@@ -336,7 +336,7 @@ Onglet **Actions** du dépôt : chaque exécution, chaque étape, les journaux. 
 
 ## 7. Auto-évaluation
 
-Répondez sans regarder le cours ; les réponses sont publiées avec les solutions des labs.
+Répondez sans regarder le cours. Réponses : publiées après la séance.
 
 1. Pourquoi charge-t-on le modèle dans `lifespan` plutôt que dans la fonction `predict` ?
 2. Une requête envoie `"age": -3`. Quel code de statut l'API renvoie-t-elle, et quelle ligne de code l'a produit ?

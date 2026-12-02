@@ -244,4 +244,4 @@ uv run dvc repro            # DVC retrouve les sorties dans son cache, sans rée
 
 ## Solution
 
-Solution complète : publiée après la séance.
+Solution complète : [solutions/lab-02.md](solutions/lab-02.md).

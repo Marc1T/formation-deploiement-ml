@@ -172,4 +172,4 @@ Le CSV est commité dans Git pour l'instant. Au lab 2, vous le confierez à DVC 
 
 ## Solution
 
-Solution complète : publiée après la séance.
+Solution complète : [solutions/lab-01.md](solutions/lab-01.md).

@@ -165,4 +165,4 @@ C'est un aperçu de la séance 2 : vous écrirez votre propre API, plus lisible,
 
 ## Solution
 
-Solution complète : publiée après la séance.
+Solution complète : [solutions/lab-03.md](solutions/lab-03.md).
